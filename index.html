@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J’s Premium Vending</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+  color: #0F172A;
+}
+
+header {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+header h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+header p {
+  font-size: 18px;
+  color: #475569;
+}
+
+.highlight {
+  font-weight: bold;
+  color: #0F172A;
+}
+
+.cta {
+  margin-top: 30px;
+  display: inline-block;
+  padding: 16px 34px;
+  background: #0F172A;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+section {
+  max-width: 1000px;
+  margin: auto;
+  padding: 70px 20px;
+}
+
+h2 {
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 40px;
+}
+
+.machines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.machine {
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 25px;
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  background: #0F172A;
+  color: white;
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.machine h3 {
+  margin: 10px 0;
+}
+
+.why {
+  text-align: center;
+}
+
+.why ul {
+  list-style: none;
+  padding: 0;
+  font-size: 18px;
+}
+
+.why li {
+  margin: 12px 0;
+}
+
+form {
+  max-width: 500px;
+  margin: auto;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: 1px solid #CBD5E1;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  background: #0F172A;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#thankyou {
+  display: none;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #64748B;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>J’s Premium Vending</h1>
+  <p>Get a modern vending machine at your business — <strong>100% FREE</strong></p>
+  <p>Serving Katy & Houston • Call or Text <span class="highlight">979-331-5598</span></p>
+  <a href="#form" class="cta" id="scrollBtn">Request a Free Vending Machine</a>
+</header>
+
+<section>
+  <h2>Choose Your Vending Machine</h2>
+  <div class="machines">
+
+    <div class="machine">
+      <div class="badge">MOST POPULAR</div>
+      <h3>Snack & Drink Combo</h3>
+      <p>The perfect all-in-one solution for employees and customers. Best seller.</p>
+    </div>
+
+    <div class="machine">
+      <h3>Beverage Only</h3>
+      <p>Cold sodas, water, and sports drinks. Great for gyms and offices.</p>
+    </div>
+
+    <div class="machine">
+      <h3>Snack Only</h3>
+      <p>Chips, candy, cookies, and everyday favorites.</p>
+    </div>
+
+    <div class="machine">
+      <h3>Healthy Options</h3>
+      <p>Protein bars, low-sugar snacks, and better-for-you choices.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="why">
+  <h2>Why Choose J’s Premium Vending?</h2>
+  <ul>
+    <li>✔ No cost to your business</li>
+    <li>✔ Fully stocked & serviced</li>
+    <li>✔ Cash & cashless payments</li>
+    <li>✔ Clean, modern machines</li>
+    <li>✔ Local Katy & Houston service</li>
+  </ul>
+</section>
+
+<section id="form">
+  <h2>Request Your Free Vending Machine</h2>
+
+  <form action="https://formspree.io/f/xkogdqnk" method="POST">
+    <input type="hidden" name="_subject" value="New Free Vending Machine Request">
+    <input type="hidden" name="_redirect" value="https://johnathan3456346.github.io/jpremiumvending/#thankyou">
+
+    <input type="text" name="business_name" placeholder="Business Name" required>
+    <input type="text" name="contact_name" placeholder="Your Name" required>
+    <input type="tel" name="phone_number" placeholder="Phone Number" required>
+    <input type="text" name="business_address" placeholder="Business Address" required>
+
+    <select name="machine_type" required>
+      <option value="">Select Machine Type</option>
+      <option>Snack & Drink Combo</option>
+      <option>Beverage Only</option>
+      <option>Snack Only</option>
+      <option>Healthy Options</option>
+    </select>
+
+    <button type="submit">Request Free Machine</button>
+  </form>
+</section>
+
+<section id="thankyou">
+  <h2>🎉 Thank You!</h2>
+  <p>Your free vending machine is on the way.<br>We’ll contact you shortly.</p>
+</section>
+
+<footer>
+  J’s Premium Vending • <strong>979-331-5598</strong> • Katy & Houston
+</footer>
+
+<script>
+document.getElementById("scrollBtn").addEventListener("click", function(e) {
+  e.preventDefault();
+  document.getElementById("form").scrollIntoView({ behavior: "smooth" });
+});
+
+if (window.location.hash === "#thankyou") {
+  document.getElementById("form").style.display = "none";
+  document.getElementById("thankyou").style.display = "block";
+}
+</script>
+
+</body>
+</html>
